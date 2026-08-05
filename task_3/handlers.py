@@ -3,14 +3,13 @@ from collections import defaultdict, namedtuple, Counter
 
 current_dir = Path(__file__).parent
 
+LogEntry = namedtuple('LogEntry', ['date', 'time', 'level', 'message'])
+
 def parse_log_line(line: str):
-    log_entry = namedtuple('LogEntry', ['date', 'time', 'level', 'message'])
     parts = line.split(' ', 3)
     if len(parts) == 4:
-        return log_entry(date=parts[0], time=parts[1], level=parts[2], message=parts[3])
-    else:
-        return None
-
+        return LogEntry(*parts)
+    return None
     
 def read_lines(file_path):
     try:
@@ -35,14 +34,15 @@ def filter_logs_by_level(logs, level):
     list_per_level = []
     for log in logs:
         if log.level.upper() == level.upper():
-            list_per_level.append(str(log))
-    return list_per_level
+            list_per_level.append(f"{log.date} {log.time} -  {log.message}")
+    print(f"Details for level '{level.upper()}':")
+    return "\n".join(list_per_level)
 
 def count_logs_by_level(logs):
     logs_by_level = defaultdict(int)
 
     for log in logs:
-        logs_by_level[log.level] += 1
+        logs_by_level[log.level.upper()] += 1
     return logs_by_level
 
 def display_log_counts(counts: dict):

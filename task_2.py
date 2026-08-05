@@ -13,7 +13,7 @@ def sum_profit(text: str, func):
         total += Decimal(str(number))
     return total  
 
-text = "Загальний дохід працівника складається з декількох частин: 1000.01 як основний дохід, доповнений додатковими надходженнями 27.45 і 324.00 доларів."
+text = "Total income: 1000.01 as the main income, supplemented by additional revenues of 27.45 and 324.00 dollars."
 total_income = sum_profit(text, generator_numbers)
-print(f"Загальний дохід: {total_income}")
+print(f"Total income: {total_income}")
 
