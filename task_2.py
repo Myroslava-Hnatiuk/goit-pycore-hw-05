@@ -5,7 +5,7 @@ import re
 def generator_numbers(text: str):
     numbers = re.findall(r'\b\d+(?:\.\d+)\b', text) # Find all numbers, including decimals which are separated empty spaces
     for num in numbers:
-        yield float(num)
+        yield Decimal(str(num))
 
 def sum_profit(text: str, func):
     total = Decimal(0)
