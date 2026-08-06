@@ -2,8 +2,12 @@ def input_error(func):
     def inner(*args, **kwargs):
         try:
             return func(*args, **kwargs)
-        except (KeyError, ValueError, IndexError):
-            return "Enter the argument for the command."
+        except KeyError:
+            return "Contact is not found."
+        except ValueError:
+            return "Give me name and phone please."
+        except IndexError:
+            return "Enter user name."
     return inner
 
 @input_error
@@ -15,34 +19,21 @@ def parse_input(user_input):
 @input_error
 def add_contact(args, contacts):
     name, phone = args
-    try:
-        phone = int(phone)
-        contacts[name] = phone
-        return "Contact added."
-    except ValueError:
-        return "Phone number must be a number."
+    contacts[name] = phone
+    return "Contact added."
   
 @input_error
-def change_contact(args, contracts):
+def change_contact(args, contacts):
     name, phone = args
-    try:
-        phone = int(phone)
-        if name in contracts:
-            contracts[name] = phone
-            return "Contact updated."
-        else:
-            return "Contact is not found"
-    except ValueError:
-        return "Phone number must be a number."
-  
+    if name not in contacts:
+        raise KeyError(name)
+    contacts[name] = phone
+    return "Contact updated."
 
 @input_error
 def show_phone(args, contacts): 
     name = args[0]
-    if name in contacts:
-        return contacts[name]
-    else:
-        return "Contact is not found"
+    return contacts[name]
     
 @input_error
 def show_all(contacts): 
