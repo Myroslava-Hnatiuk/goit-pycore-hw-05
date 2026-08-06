@@ -3,9 +3,9 @@ import re
 
 
 def generator_numbers(text: str):
-    numbers = re.findall(r'\b\d+(?:\.\d+)\b', text) # Find all numbers, including decimals which are separated empty spaces
+    numbers = re.findall(r'(?<=\s)\d+(?:\.\d+)?(?=\s)', text)
     for num in numbers:
-        yield Decimal(str(num))
+        yield Decimal(num)
 
 def sum_profit(text: str, func):
     total = Decimal(0)
